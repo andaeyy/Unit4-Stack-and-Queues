@@ -13,12 +13,37 @@ public class QueueStackExercises {
     // Exercise 1: Reverse a stack using one queue.
     public static void reverseStack(Stack<Integer> s) {
         // TODO: implement using one Queue as auxiliary storage.
+        Queue<Integer> queue = new LinkedList<>();
+        while (!s.isEmpty()) {
+            queue.add(s.pop());
+        }
+        while (!queue.isEmpty()) {
+            s.push(queue.remove());
+        }
     }
 
     // Exercise 2: Reorder a queue sorted by absolute value into numeric order.
     // Must use one stack as auxiliary storage.
     public static void reorder(Queue<Integer> q) {
         // TODO: implement using one Stack as auxiliary storage.
+        Stack<Integer> stack = new Stack<>();
+        int size = q.size();
+        int nonnegativeCount = 0;
+        for (int i = 0; i < size; i++) {
+            int value = q.remove();
+            if (value < 0) {
+                stack.push(value);
+            } else {
+                q.add(value);
+                nonnegativeCount++;
+            }
+        }
+        while (!stack.isEmpty()) {
+            q.add(stack.pop());
+        }
+        for (int i = 0; i < nonnegativeCount; i++) {
+            q.add(q.remove());
+        }
     }
 
     // Exercise 3: Return true if the queue is a palindrome.
@@ -26,7 +51,22 @@ public class QueueStackExercises {
     // Must use one Stack as auxiliary storage.
     public static boolean isPalindrome(Queue<Integer> q) {
         // TODO: implement using one Stack as auxiliary storage.
-        return false; // placeholder
+        Stack<Integer> stack = new Stack<>();
+        int size = q.size();
+        for (int i = 0; i < size; i++) {
+            Integer value = q.remove();
+            stack.push(value);
+            q.add(value);
+        }
+        boolean palindrome = true;
+        for (int i = 0; i < size; i++) {
+            Integer value = q.remove();
+            if (!Objects.equals(value, stack.pop())) {
+                palindrome = false;
+            }
+            q.add(value);
+        }
+        return palindrome; // placeholder
     }
 
     // Exercise 4: Remove and return the minimum value from the stack.
@@ -34,7 +74,29 @@ public class QueueStackExercises {
     // Must use one queue as auxiliary storage.
     public static int removeMin(Stack<Integer> stack) {
         // TODO: implement using one Queue as auxiliary storage.
-        return 0; // placeholder
+        Queue<Integer> queue = new LinkedList<>();
+        int minimum = stack.pop();
+        queue.add(minimum);
+        while (!stack.isEmpty()) {
+            int value = stack.pop();
+            if (value < minimum) {
+                minimum = value;
+            }
+            queue.add(value);
+        }
+        while (!queue.isEmpty()) {
+            int value = queue.remove();
+            if (value != minimum) {
+                stack.push(value);
+            }
+        }
+        while (!stack.isEmpty()) {
+            queue.add(stack.pop());
+        }
+        while (!queue.isEmpty()) {
+            stack.push(queue.remove());
+        }
+        return minimum; // placeholder
     }
 
     // --- Test helpers ---
